@@ -1,14 +1,21 @@
 # Deck 7 — TS7 Car Home
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+Deck 7 is a landscape-first browser home screen for Topway TS7 Android head units. It brings the clock, trip preview, now-playing controls, simulated radio, phone, climate and vehicle panels into one large-touch interface, with a portrait layout for phone previews.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+This is a web launcher opened from the head unit’s browser—not an APK or a replacement for Android’s system home. Preferences are saved in the browser on that device; no account is required. Navigation, radio tuning, phone calls, climate, vehicle readings and the reverse-camera view are demonstrations only. The app does not connect to live GPS, maps, the CAN bus, tuner hardware, steering-wheel controls, or the reverse-camera input. The demo music is synthesized by the browser.
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+## Run locally
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+```sh
+pnpm install
+pnpm dev:static
+```
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+The Vite preview uses port 3000 by default. To check the TypeScript project and create the static production build:
+
+```sh
+pnpm check
+pnpm build:static
+```
+
+The static build is written to `dist/public`.
